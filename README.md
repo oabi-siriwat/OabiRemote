@@ -17,7 +17,7 @@ In the NVDA menu, open Tools, then Oabi Remote, then Connect. On one computer ch
 
 When you choose OK, the dialog stays open for a moment while the key is checked. Each key can be used by only one pair of computers at a time: if another pair is already using it, you hear "This key is already in use. Choose another key." and the focus goes back to Key.
 
-**Privacy** chooses what else the connection may do. Control and the clipboard always work:
+**Connection type** (Alt+T in the Connect dialog) chooses what else the connection may do. Control and the clipboard always work:
 
 - **Normal connection**: control only, no microphone and no file transfer (selected first).
 - **Connection with Both microphone and file transfer**.
