@@ -23,12 +23,13 @@ When you choose OK, the dialog stays open for a moment while the key is checked.
 - **Connection with Both microphone and file transfer**.
 - **Connection with Microphone only**: microphone, no file transfer.
 - **Connection with File transfer only**: file transfer, no microphone.
+- **Connection with old Remote**: control only, to connect with a computer that still uses NVDA's own Remote Access or the NVDA Remote add-on. For this choice the key is sent to the server as it is, like the old Remote does.
 
 In the Connect dialog, Alt+NVDA+Page Down closes it like Cancel.
 
 If the two computers choose differently, only what both allow is available, and both hear which kind of connection it is.
 
-Automatic connection (in Options) is always **control only**: no microphone and no file transfer, so a computer left connected all day does not stream its microphone or use the server. Connect from the menu when you need the microphone or files.
+Automatic connection (in Options) is always **control only** (choose Normal connection or Connection with old Remote): no microphone and no file transfer, so a computer left connected all day does not stream its microphone or use the server. Connect from the menu when you need the microphone or files.
 
 Press Alt+NVDA+Tab on the controller to switch between the two computers. To use Oabi Remote on the Windows secure desktop, copy NVDA's saved settings to the secure screens using the General settings panel on the controlled computer. If NVDA lists add-ons to copy, select Oabi Remote. Sending Control+Alt+Delete requires installed NVDA on that computer.
 
