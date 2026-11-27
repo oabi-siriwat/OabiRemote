@@ -1,0 +1,62 @@
+# Oabi Remote
+
+[อ่านภาษาไทย](README.th.md)
+
+## Download
+
+- Author: Oabi Siriwat
+- NVDA compatibility: 64-bit NVDA 2026.1 and later (last tested with 2026.3)
+- Download: https://github.com/oabi-siriwat/OabiRemote/releases/latest/download/OabiRemote.nvda-addon
+- Install it on both computers.
+
+Use Oabi Remote to control another computer running NVDA through oabi.net. Both computers need the add-on for two-way voice and file transfer. Oabi Remote needs the 64-bit NVDA 2026.1 or later.
+
+## Connect and control
+
+In the NVDA menu, open Tools, then Oabi Remote, then Connect. On one computer choose **Control another computer**. On the other choose **Allow this computer to be controlled**. Enter the same key on both computers and choose OK.
+
+When you choose OK, the dialog stays open for a moment while the key is checked. Each key can be used by only one pair of computers at a time: if another pair is already using it, you hear "This key is already in use. Choose another key." and the focus goes back to Key.
+
+**Privacy** chooses what else the connection may do. Control and the clipboard always work:
+
+- **Normal connection**: control only, no microphone and no file transfer (selected first).
+- **Connection with Both microphone and file transfer**.
+- **Connection with Microphone only**: microphone, no file transfer.
+- **Connection with File transfer only**: file transfer, no microphone.
+
+In the Connect dialog, Alt+NVDA+Page Down closes it like Cancel.
+
+If the two computers choose differently, only what both allow is available, and both hear which kind of connection it is.
+
+Automatic connection (in Options) is always **control only**: no microphone and no file transfer, so a computer left connected all day does not stream its microphone or use the server. Connect from the menu when you need the microphone or files.
+
+Press Alt+NVDA+Tab on the controller to switch between the two computers. To use Oabi Remote on the Windows secure desktop, copy NVDA's saved settings to the secure screens using the General settings panel on the controlled computer. If NVDA lists add-ons to copy, select Oabi Remote. Sending Control+Alt+Delete requires installed NVDA on that computer.
+
+## Keyboard shortcuts
+
+- **Alt+NVDA+Page Up** or **Alt+NVDA+R** opens Connect.
+- **Alt+NVDA+Page Down** disconnects.
+- **Alt+NVDA+Home** mutes or unmutes audio from the other computer.
+- **Alt+NVDA+End** sends your clipboard text to the other computer.
+- **Alt+NVDA+F** opens Send file.
+- **Alt+NVDA+Delete** sends Control+Alt+Delete.
+- **Alt+NVDA+M** mutes or unmutes your microphone.
+- **Alt+NVDA+Tab** switches between local and remote control on the controller.
+
+## Voice and files
+
+The microphone is always off when you connect; press Alt+NVDA+M to turn it on. It sends sound only while someone speaks (with a moment before and after, so words are not cut); silence and steady background noise such as a fan are not sent, to save the server's bandwidth. The microphone shortcut plays a high beep when unmuting and a low beep when muting. Open **Options** in the Oabi Remote menu (or Oabi Remote in NVDA's Settings) to change the disconnect confirmation or to connect automatically at startup.
+
+Either computer can send one file at a time, up to 700 MB (one CD). The other computer is asked first; nothing is uploaded unless it accepts. After Yes, the file is sent and received at the same time, and the server deletes it as soon as the last byte has been received. Oabi Remote checks the downloaded file and saves it in Downloads. If the name already exists, it adds a number to the new file name.
+
+Files and microphone audio are encrypted end to end (AES-256-GCM) with a key made from the connection key. The oabi.net server only passes on or briefly stores data it cannot read, and it never learns the file name. The key itself never leaves the two computers: the servers only get a one-way "room name" made from it. A file is deleted from the server as soon as it is received or declined, or after one hour if nobody fetches it. Use a long key that is hard to guess.
+
+In the transfer window, press **Space** to hear progress. NVDA reports the progress bar as set in its own progress bar output option (beeps, speech or both), and the status is also read every 10 seconds. Press **Escape** to ask to stop the transfer. A result is announced when the window closes.
+
+## Updates
+
+Each time NVDA starts, Oabi Remote quietly asks GitHub whether a newer version exists. If there is one, it asks whether to download and install it; choose Yes and NVDA shows its usual install question. You can also check at any time with **Check for update** in Options. Only GitHub is asked; nothing about you is sent.
+
+## License
+
+Oabi Remote incorporates code adapted from NVDA 2025.1 Remote Access by NV Access and contributors. See COPYING for the GNU General Public License version 2.
