@@ -35,13 +35,14 @@ Press Alt+NVDA+Tab on the controller to switch between the two computers. To use
 
 ## Keyboard shortcuts
 
+- **Alt+NVDA+Home** mutes or unmutes speech from the other computer.
+- **Alt+NVDA+End** sends your clipboard text to the other computer.
 - **Alt+NVDA+Page Up** or **Alt+NVDA+R** opens Connect.
 - **Alt+NVDA+Page Down** disconnects.
-- **Alt+NVDA+Home** mutes or unmutes audio from the other computer.
-- **Alt+NVDA+End** sends your clipboard text to the other computer.
 - **Alt+NVDA+F** opens Send file.
 - **Alt+NVDA+Delete** sends Control+Alt+Delete.
 - **Alt+NVDA+M** mutes or unmutes your microphone.
+- **Alt+NVDA+U** mutes or unmutes the other computer's microphone here.
 - **Alt+NVDA+Tab** switches between local and remote control on the controller.
 
 ## Voice and files
