@@ -57,7 +57,7 @@ In the transfer window, press **Space** to hear progress. NVDA reports the progr
 
 ## Updates
 
-Each time NVDA starts, Oabi Remote quietly asks GitHub whether a newer version exists. If there is one, it asks whether to download and install it; choose Yes and NVDA shows its usual install question. You can also check at any time with **Check for update** in Options. Only GitHub is asked; nothing about you is sent.
+Each time NVDA starts, Oabi Remote quietly asks GitHub whether a newer version exists. If there is one, a window shows what is new in that version, with the buttons Update and Not now; choose Update and NVDA shows its usual install question. You can also check at any time with **Check for update** in Options. Only GitHub is asked; nothing about you is sent.
 
 ## License
 
