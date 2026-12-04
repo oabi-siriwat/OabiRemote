@@ -47,7 +47,15 @@ Press Alt+NVDA+Tab on the controller to switch between the two computers. To use
 
 ## Voice and files
 
-The microphone is always off when you connect; press Alt+NVDA+M to turn it on. It sends sound only while someone speaks (with a moment before and after, so words are not cut); silence and steady background noise such as a fan are not sent, to save the server's bandwidth. The microphone shortcut plays a high beep when unmuting and a low beep when muting. Open **Options** in the Oabi Remote menu (or Oabi Remote in NVDA's Settings) to change the disconnect confirmation or to connect automatically at startup.
+The microphone is off when you connect; press Alt+NVDA+M to turn it on. It sends sound only while someone speaks (with a moment before and after, so words are not cut); silence and steady background noise such as a fan are not sent, to save the server's bandwidth. The microphone shortcut plays a high beep when unmuting and a low beep when muting. On the controlled computer this beep and message are heard only there, not on the controlling computer.
+
+Open **Options** in the Oabi Remote menu (or Oabi Remote in NVDA's Settings) to change these settings:
+
+- **Report connection types when connecting** (on by default): says your own connection type, for example "Connected with Normal connection", and the other computer's type when it joins, for example "Target connected with Normal connection, match", or "not match" when the two types differ.
+- **Allow the controlling computer to hear the microphone turning on and off** (off by default): set on the controlled computer.
+- **Turn on the microphone when connected** (off by default).
+- **Control this computer again when the connection drops** (off by default): when it is off and the connection drops while you control the other computer, you stay in control mode; keys go nowhere until the other computer is back, then you control it again straight away. Alt+NVDA+Tab still brings you back to your own computer at any time.
+- The disconnect confirmation, and connecting automatically at startup.
 
 Either computer can send one file at a time, up to 700 MB (one CD). The other computer is asked first; nothing is uploaded unless it accepts. After Yes, the file is sent and received at the same time, and the server deletes it as soon as the last byte has been received. Oabi Remote checks the downloaded file and saves it in Downloads. If the name already exists, it adds a number to the new file name.
 
