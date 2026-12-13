@@ -29,7 +29,7 @@ In the Connect dialog, Alt+NVDA+Page Down closes it like Cancel.
 
 If the two computers choose differently, only what both allow is available, and both hear which kind of connection it is.
 
-Automatic connection (in Options) is always **control only** (choose Normal connection or Connection with old Remote): no microphone and no file transfer, so a computer left connected all day does not stream its microphone or use the server. Connect from the menu when you need the microphone or files.
+Automatic connection (in Options) is always **control only** (choose Normal connection or Connection with old Remote): no microphone and no file transfer, so a computer left connected all day does not stream its microphone or use the server. Connect from the menu when you need the microphone or files. If the network is not ready or the key is still in use, it says so once and keeps trying until it connects. Alt+NVDA+Page Down stops it.
 
 Press Alt+NVDA+Tab on the controller to switch between the two computers. To use Oabi Remote on the Windows secure desktop, copy NVDA's saved settings to the secure screens using the General settings panel on the controlled computer. If NVDA lists add-ons to copy, select Oabi Remote. Sending Control+Alt+Delete requires installed NVDA on that computer.
 
@@ -47,19 +47,21 @@ Press Alt+NVDA+Tab on the controller to switch between the two computers. To use
 
 ## Voice and files
 
-The microphone is off when you connect; press Alt+NVDA+M to turn it on. It sends sound only while someone speaks (with a moment before and after, so words are not cut); silence and steady background noise such as a fan are not sent, to save the server's bandwidth. The microphone shortcut plays a high beep when unmuting and a low beep when muting. On the controlled computer this beep and message are heard only there, not on the controlling computer.
+The microphone is off when you connect; press Alt+NVDA+M to turn it on. It sends sound only while someone speaks (with a moment before and after, so words are not cut); silence and steady background noise such as a fan are not sent, to save the server's bandwidth. If no microphone is found, you hear "No microphone found"; plug one in, wait a few seconds and press Alt+NVDA+M again. The microphone shortcut plays a high beep when unmuting and a low beep when muting. On the controlled computer this beep and message are heard only there, not on the controlling computer.
 
 Open **Options** in the Oabi Remote menu (or Oabi Remote in NVDA's Settings) to change these settings:
 
 - **Report connection types when connecting** (on by default): says your own connection type, for example "Connected with Normal connection", and the other computer's type when it joins, for example "Target connected with Normal connection, match", or "not match" when the two types differ.
 - **Allow the controlling computer to hear the microphone turning on and off** (off by default): set on the controlled computer.
-- **Turn on the microphone when connected** (off by default).
+- **Turn on the microphone when connected** (off by default). If you turn the microphone off yourself, it stays off when the connection drops and comes back. The controlling computer cannot turn this option on.
 - **Control this computer again when the connection drops** (off by default): when it is off and the connection drops while you control the other computer, you stay in control mode; keys go nowhere until the other computer is back, then you control it again straight away. Alt+NVDA+Tab still brings you back to your own computer at any time.
 - The disconnect confirmation, and connecting automatically at startup.
 
 Either computer can send one file at a time, up to 700 MB (one CD). The other computer is asked first; nothing is uploaded unless it accepts. After Yes, the file is sent and received at the same time, and the server deletes it as soon as the last byte has been received. Oabi Remote checks the downloaded file and saves it in Downloads. If the name already exists, it adds a number to the new file name.
 
 Files and microphone audio are encrypted end to end (AES-256-GCM) with a key made from the connection key. The oabi.net server only passes on or briefly stores data it cannot read, and it never learns the file name. The key itself never leaves the two computers: the servers only get a one-way "room name" made from it. A file is deleted from the server as soon as it is received or declined, or after one hour if nobody fetches it. Use a long key that is hard to guess.
+
+Only files and microphone audio are encrypted that way. Keys you press, NVDA's speech and braille, and the clipboard are encrypted on the way to and from oabi.net, like a secure web page, but the server passes them on in a form it could read. NVDA's own Remote Access works the same way. The server does not need to read them, but do not type or send a password through the connection unless you trust the server.
 
 In the transfer window, press **Space** to hear progress. NVDA reports the progress bar as set in its own progress bar output option (beeps, speech or both), and the status is also read every 10 seconds. Press **Escape** to ask to stop the transfer. A result is announced when the window closes.
 
